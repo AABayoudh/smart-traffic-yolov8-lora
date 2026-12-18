@@ -1,0 +1,4 @@
+ultralytics>=8.1
+opencv-python
+paho-mqtt<2.0  # the code uses the 1.x Client(client_id) constructor
+gpiozero

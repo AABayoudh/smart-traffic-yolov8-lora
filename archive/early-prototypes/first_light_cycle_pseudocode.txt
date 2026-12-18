@@ -1,0 +1,132 @@
+// Carrefour en croix à deux phases
+
+int ON[1,0,0],OFF[0,1,0],W8[0,0,1];
+
+setup{  
+	OUTPUT :P;
+	//0=>9 pins V1 R1 J1 V2 R2 J2 V3 R3 J3 V4 R4 J4
+
+}
+
+//20 V/R 
+//3 J
+
+loop{
+
+
+// VOIE1 JAUNE
+
+for (i=0;i<3;i++)
+{
+	write(i,W8[i]);
+	write(i+3,OFF[i]);
+	write(i+6,OFF[i]);
+	write(i+9,OFF[i]);
+ 	write(P,0);
+}
+delay(3000);
+
+
+//VOIE1 VERT
+
+for (i=0;i<3;i++)
+{
+	write(i,ON[i]);
+	write(i+3,OFF[i]);
+	write(i+6,OFF[i]);
+	write(i+9,OFF[i]);
+ 	write(P,0);
+}
+delay(20000);
+
+
+//VOIE2 JAUNE
+
+for (i=0;i<3;i++)
+{
+	write(i,OFF[i]);
+	write(i+3,W8[i]);
+	write(i+6,OFF[i]);
+	write(i+9,OFF[i]);
+ 	write(P,0);
+}
+delay(3000);
+
+
+//VOIE2 VERT
+
+for (i=0;i<3;i++)
+{
+	write(i,OFF[i]);
+	write(i+3,ON[i]);
+	write(i+6,OFF[i]);
+	write(i+9,OFF[i]);
+ 	write(P,0);
+}
+delay(20000);
+
+
+//VOIE3 JAUNE
+
+for (i=0;i<3;i++)
+{
+	write(i,OFF[i]);
+	write(i+3,OFF[i]);
+	write(i+6,W8[i]);
+	write(i+9,OFF[i]);
+ 	write(P,0);
+}
+delay(3000);
+
+//VOIE3 VERT
+
+for (i=0;i<3;i++)
+{
+	write(i,OFF[i]);
+	write(i+3,OFF[i]);
+	write(i+6,ON[i]);
+	write(i+9,OFF[i]);
+ 	write(P,0);
+}
+delay(20000);
+
+
+//VOIE4 JAUNE
+
+for (i=0;i<3;i++)
+{
+	write(i,OFF[i]);
+	write(i+3,OFF[i]);
+	write(i+6,OFF[i]);
+	write(i+9,W8[i]);
+ 	write(P,0);
+}
+delay(3000);
+
+
+//VOIE4 VERT
+
+for (i=0;i<3;i++)
+{
+	write(i,OFF[i]);
+	write(i+3,OFF[i]);
+	write(i+6,OFF[i]);
+	write(i+9,ON[i]);
+ 	write(P,0);
+}
+delay(20000);
+
+
+//PIET
+
+for (i=0;i<3;i++)
+{
+	write(i,OFF[i]);
+	write(i+3,OFF[i]);
+	write(i+6,OFF[i]);
+	write(i+9,OFF[i]);
+ 	write(P,1);
+}
+delay(30000);
+
+}

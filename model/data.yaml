@@ -1,0 +1,7 @@
+# Dataset config used for training (paths relative to the dataset root)
+path: dataset
+train: images/train
+val: images/val   # NOTE: this split reused the training photos, see README
+names:
+  0: ambulance
+  1: police
